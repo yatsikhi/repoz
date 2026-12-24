@@ -1,0 +1,43 @@
+Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:sixsixdemo.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="sixsixdemo.Views.Client"
+        Title="Client">
+        <StackPanel Margin="20" Spacing="20">
+            <TextBlock x:Name="TextNameBlock" Text="Клиент"></TextBlock>
+            <TextBox Width="200" HorizontalAlignment="Left" TextChanging="SearchBox" x:Name="SearchText"></TextBox>
+            <ComboBox x:Name="SortText" SelectionChanged="SortBox">
+                <ComboBoxItem Content="Сортировка от А-Я"></ComboBoxItem>
+                <ComboBoxItem Content="Сортировка от Я-А"></ComboBoxItem>
+            </ComboBox>
+            <ComboBox x:Name="Categorytext" SelectionChanged="CategoryBox">
+                <ComboBoxItem Content="Дорожные"/>
+                     <ComboBoxItem Content="Городские"/>
+                     <ComboBoxItem Content="Походные"/>
+            </ComboBox>
+            <ListBox Height="300" x:Name="ProductBox">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:Product">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="{Binding imageBitemap}" Stretch="Uniform" Width="100" >
+
+                            </Image>
+                            <StackPanel>
+                                <TextBlock Text="{Binding ProductsName}"></TextBlock>
+                                <TextBlock Text="{Binding ManufactureNavigation.ManufactureName}"></TextBlock>
+                                <TextBlock Text="{Binding CreatorNavigation.CreatorName}"></TextBlock>
+                                <TextBlock Text="{Binding SplitCategoryNavigation.CategoryNavigation.CategoryName}"></TextBlock>
+                               
+                            </StackPanel>
+                        </StackPanel>
+                        
+                    </DataTemplate>
+
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        
+</Window>
